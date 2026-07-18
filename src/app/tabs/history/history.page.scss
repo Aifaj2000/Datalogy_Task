@@ -1,0 +1,171 @@
+/* Page Background */
+ion-content {
+  --background: #f5f7fb;
+}
+
+/* Toolbar */
+ion-toolbar {
+  --background: linear-gradient(135deg, #3880ff, #5260ff);
+  --color: white;
+}
+
+/* Attendance Card */
+.attendance-card {
+  margin: 16px;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+/* Card Content */
+ion-card-content {
+  padding: 18px;
+}
+
+/* Header Section */
+.top-section {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+ion-avatar {
+  width: 80px;
+  height: 80px;
+  border: 3px solid var(--ion-color-primary);
+}
+
+ion-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.title-section h2 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  color: #222;
+}
+
+.title-section p {
+  margin: 5px 0 0;
+  color: #666;
+  font-size: 14px;
+}
+
+/* Info Rows */
+.row-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 0;
+  border-bottom: 1px solid #ececec;
+}
+
+.row-item:last-child {
+  border-bottom: none;
+}
+
+.label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 500;
+  color: #555;
+}
+
+.label ion-icon {
+  font-size: 20px;
+}
+
+/* Duration Badge */
+.duration {
+  background: var(--ion-color-success);
+  color: white;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+/* Location Card */
+.location-card {
+  margin-top: 18px;
+  background: #eef4ff;
+  border-radius: 15px;
+  padding: 16px;
+}
+
+.location-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  margin-bottom: 10px;
+  color: var(--ion-color-primary);
+}
+
+.location-title ion-icon {
+  font-size: 22px;
+}
+
+.location-text p {
+  margin: 6px 0;
+  color: #444;
+  font-size: 14px;
+}
+
+/* Empty State */
+.empty-container {
+  height: 80vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  text-align: center;
+}
+
+.empty-icon {
+  font-size: 90px;
+  color: #c5c5c5;
+  margin-bottom: 20px;
+}
+
+.empty-container h2 {
+  margin: 0;
+  font-size: 24px;
+  font-weight: bold;
+}
+
+.empty-container p {
+  margin-top: 10px;
+  color: #777;
+  width: 80%;
+}
+
+/* Delete Button */
+ion-button {
+  --border-radius: 12px;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  ion-avatar {
+    width: 65px;
+    height: 65px;
+  }
+
+  .title-section h2 {
+    font-size: 18px;
+  }
+
+  .row-item {
+    font-size: 14px;
+  }
+
+  .duration {
+    font-size: 12px;
+  }
+}

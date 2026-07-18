@@ -1,0 +1,299 @@
+/* Background */
+
+ion-content {
+
+  --background: #f5f7fb;
+
+}
+
+/* Toolbar */
+
+ion-toolbar {
+
+  --background: linear-gradient(135deg,#3880ff,#5260ff);
+
+  --color: #fff;
+
+}
+
+/* Cards */
+
+ion-card{
+
+  margin:16px;
+
+  border-radius:20px;
+
+  box-shadow:0 10px 25px rgba(0,0,0,.08);
+
+}
+
+/* Card Header */
+
+.card-header{
+
+  display:flex;
+
+  justify-content:space-between;
+
+  align-items:center;
+
+  margin-bottom:18px;
+
+}
+
+.card-header h2{
+
+  margin:0;
+
+  font-size:22px;
+
+  font-weight:700;
+
+}
+
+.card-header p{
+
+  margin-top:4px;
+
+  color:#777;
+
+  font-size:14px;
+
+}
+
+.card-header ion-icon{
+
+  font-size:38px;
+
+}
+
+/* GPS Card */
+
+.location-card{
+
+  background:#fff;
+
+}
+
+/* Attendance Card */
+
+.attendance-card{
+
+  background:#fff;
+
+}
+
+/* Selfie */
+
+.selfie{
+
+  width:140px;
+
+  height:140px;
+
+  margin:20px auto;
+
+  border-radius:50%;
+
+  overflow:hidden;
+
+  border:4px solid var(--ion-color-primary);
+
+}
+
+.selfie::part(image){
+
+  object-fit:cover;
+
+}
+
+/* Status */
+
+.status{
+
+  display:flex;
+
+  justify-content:center;
+
+  margin-top:15px;
+
+}
+
+/* Details */
+
+.details{
+
+  margin-top:20px;
+
+}
+
+.details div{
+
+  display:flex;
+
+  justify-content:space-between;
+
+  align-items:center;
+
+  padding:14px 0;
+
+  border-bottom:1px solid #ececec;
+
+}
+
+.details div:last-child{
+
+  border-bottom:none;
+
+}
+
+.details span{
+
+  color:#666;
+
+}
+
+.details strong{
+
+  color:#111;
+
+}
+
+/* Empty */
+
+.empty{
+
+  text-align:center;
+
+  padding:35px 20px;
+
+}
+
+.empty ion-icon{
+
+  font-size:70px;
+
+  color:#999;
+
+}
+
+.empty h3{
+
+  margin-top:15px;
+
+}
+
+.empty p{
+
+  color:#777;
+
+}
+
+/* Buttons */
+
+.action-btn{
+
+  margin:25px 16px;
+
+  height:54px;
+
+  font-size:18px;
+
+  font-weight:600;
+
+  --border-radius:15px;
+
+}
+
+/* Loading */
+
+.loading-overlay{
+
+  position:fixed;
+
+  inset:0;
+
+  background:rgba(255,255,255,.8);
+
+  display:flex;
+
+  flex-direction:column;
+
+  justify-content:center;
+
+  align-items:center;
+
+  z-index:999;
+
+}
+
+.loading-overlay ion-spinner{
+
+  transform:scale(1.6);
+
+}
+
+.loading-overlay p{
+
+  margin-top:20px;
+
+  font-size:16px;
+
+  font-weight:600;
+
+}
+
+/* Grid */
+
+ion-grid{
+
+  padding:0;
+
+}
+
+ion-col{
+
+  text-align:center;
+
+}
+
+ion-col strong{
+
+  color:#555;
+
+}
+
+ion-col p{
+
+  margin-top:6px;
+
+  font-weight:600;
+
+}
+
+/* Responsive */
+
+@media(max-width:480px){
+
+  .card-header h2{
+
+    font-size:18px;
+
+  }
+
+  .selfie{
+
+    width:110px;
+
+    height:110px;
+
+  }
+
+  .action-btn{
+
+    font-size:16px;
+
+  }
+
+}

@@ -1,0 +1,372 @@
+<ion-header translucent="true">
+
+  <ion-toolbar color="primary">
+
+    <ion-title>
+
+      Employee Attendance
+
+    </ion-title>
+
+  </ion-toolbar>
+
+</ion-header>
+
+<ion-content color="light">
+
+  <!-- Current Location -->
+
+  <ion-toast
+  [isOpen]="toastOpen"
+  [message]="toastMessage"
+  duration="2500"
+  position="top"
+  color="dark"
+  icon="checkmark-circle-outline"
+  (didDismiss)="toastOpen=false">
+</ion-toast>
+
+  <ion-card class="location-card">
+
+    <ion-card-content>
+
+      <div class="card-header">
+
+        <div>
+
+          <h2>
+
+            Current Location
+
+          </h2>
+
+          <p>Your live GPS coordinates</p>
+
+        </div>
+
+        <ion-icon
+          name="location-sharp"
+          color="primary">
+        </ion-icon>
+
+      </div>
+
+      @if(currentLocation()){
+
+      <ion-grid>
+
+        <ion-row>
+
+          <ion-col>
+
+            <strong>Latitude</strong>
+
+            <p>
+
+              {{currentLocation()?.latitude}}
+
+            </p>
+
+          </ion-col>
+
+          <ion-col>
+
+            <strong>Longitude</strong>
+
+            <p>
+
+              {{currentLocation()?.longitude}}
+
+            </p>
+
+          </ion-col>
+
+        </ion-row>
+
+      </ion-grid>
+
+      }
+
+      @else{
+
+      <p>
+
+        Location unavailable
+
+      </p>
+
+      }
+
+      <ion-button
+
+        fill="outline"
+
+        expand="block"
+
+        (click)="refreshLocation()">
+
+        Refresh Location
+
+      </ion-button>
+
+    </ion-card-content>
+
+  </ion-card>
+
+  <!-- Today's Attendance -->
+
+  <ion-card class="attendance-card">
+
+    <ion-card-content>
+
+      <div class="card-header">
+
+        <div>
+
+          <h2>
+
+            Today's Attendance
+
+          </h2>
+
+          <p>
+
+            {{attendance()?.date | date:'EEEE, dd MMM yyyy'}}
+
+          </p>
+
+        </div>
+
+        <ion-icon
+
+          color="success"
+
+          name="person-circle-outline">
+
+        </ion-icon>
+
+      </div>
+
+      @if(attendance()){
+
+      <div class="status">
+
+        <ion-chip color="success">
+
+          <ion-icon
+
+            name="checkmark-circle-outline">
+
+          </ion-icon>
+
+          Checked In
+
+        </ion-chip>
+
+      </div>
+
+      <ion-img
+
+        class="selfie"
+
+        [src]="attendance()?.selfie">
+
+      </ion-img>
+
+      <div class="details">
+
+        <div>
+
+          <span>
+
+            Check In
+
+          </span>
+
+          <strong>
+
+            {{attendance()?.checkInTime}}
+
+          </strong>
+
+        </div>
+
+        <div>
+
+          <span>
+
+            Check Out
+
+          </span>
+
+          <strong>
+
+            {{attendance()?.checkOutTime || '--'}}
+
+          </strong>
+
+        </div>
+
+        <div>
+
+          <span>
+
+            Duration
+
+          </span>
+
+          <strong>
+
+            {{attendance()?.duration || '--'}}
+
+          </strong>
+
+        </div>
+
+        <div>
+
+          <span>
+
+            Latitude
+
+          </span>
+
+          <strong>
+
+            {{attendance()?.latitude}}
+
+          </strong>
+
+        </div>
+
+        <div>
+
+          <span>
+
+            Longitude
+
+          </span>
+
+          <strong>
+
+            {{attendance()?.longitude}}
+
+          </strong>
+
+        </div>
+
+      </div>
+
+      }
+
+      @else{
+
+      <div class="empty">
+
+        <ion-icon
+
+          name="camera-outline">
+
+        </ion-icon>
+
+        <h3>
+
+          No Attendance Today
+
+        </h3>
+
+        <p>
+
+          Tap Check In to start your workday.
+
+        </p>
+
+      </div>
+
+      }
+
+    </ion-card-content>
+
+  </ion-card>
+
+  <!-- Buttons -->
+
+  @if(!attendance()){
+
+  <ion-button
+
+    expand="block"
+
+    size="large"
+
+    color="success"
+
+    class="action-btn"
+
+    (click)="checkIn()">
+
+    <ion-icon
+
+      slot="start"
+
+      name="log-in-outline">
+
+    </ion-icon>
+
+    Check In
+
+  </ion-button>
+
+  }
+
+  @else{
+
+  <ion-button
+
+    expand="block"
+
+    size="large"
+
+    color="danger"
+
+    class="action-btn"
+
+    (click)="checkOut()">
+
+    <ion-icon
+
+      slot="start"
+
+      name="log-out-outline">
+
+    </ion-icon>
+
+    Check Out
+
+  </ion-button>
+
+  }
+
+  <!-- Loading -->
+
+  @if(loading()){
+
+  <div class="loading-overlay">
+
+    <ion-spinner
+
+      color="primary">
+
+    </ion-spinner>
+
+    <p>
+
+      Please wait...
+
+    </p>
+
+  </div>
+
+  }
+
+</ion-content>
