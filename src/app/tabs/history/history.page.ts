@@ -60,7 +60,7 @@ export class HistoryPage {
   private attendanceService = inject(AttendanceService);
 
   attendanceList = computed(() =>
-    [...this.attendanceService.attendanceList()].reverse()
+    [...this.attendanceService.attendanceHistory()].reverse()
   );
 
   constructor() {
@@ -106,5 +106,19 @@ export class HistoryPage {
     }
 
   }
+
+  deleteAttendance(id: number) {
+
+  const confirmDelete = confirm(
+    'Delete this attendance record?'
+  );
+
+  if (confirmDelete) {
+    this.attendanceService.deleteAttendance(id);
+  }
+
+}
+
+
 
 }

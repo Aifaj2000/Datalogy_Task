@@ -2,10 +2,8 @@
 
   <ion-toolbar color="primary">
 
-    <ion-title>
-
+    <ion-title class="ion-text-center">
       Employee Attendance
-
     </ion-title>
 
   </ion-toolbar>
@@ -123,17 +121,24 @@
 
         <div>
 
-          <h2>
+         <h2>
+  Current Attendance
+</h2>
 
-            Today's Attendance
+@if(attendance()){
 
-          </h2>
+<p>
+  {{attendance()?.date | date:'EEEE, dd MMM yyyy'}}
+</p>
 
-          <p>
+}
+@else{
 
-            {{attendance()?.date | date:'EEEE, dd MMM yyyy'}}
+<p>
+  No Active Check-In
+</p>
 
-          </p>
+}
 
         </div>
 
@@ -159,7 +164,7 @@
 
           </ion-icon>
 
-          Checked In
+         &nbsp; Active
 
         </ion-chip>
 
@@ -271,7 +276,7 @@
 
         <h3>
 
-          No Attendance Today
+           No Active Attendance
 
         </h3>
 

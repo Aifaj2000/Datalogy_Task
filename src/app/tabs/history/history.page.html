@@ -10,14 +10,9 @@
 
     <ion-buttons slot="end">
 
-      <ion-button
-        fill="clear"
-        color="light"
-        (click)="clearHistory()">
+      <ion-button fill="clear" color="light" (click)="clearHistory()">
 
-        <ion-icon
-          slot="icon-only"
-          name="trash-outline">
+        <ion-icon slot="icon-only" name="trash-outline">
         </ion-icon>
 
       </ion-button>
@@ -32,9 +27,7 @@
 
   <!-- Pull To Refresh -->
 
-  <ion-refresher
-    slot="fixed"
-    (ionRefresh)="refresh($event)">
+  <ion-refresher slot="fixed" (ionRefresh)="refresh($event)">
 
     <ion-refresher-content>
 
@@ -46,178 +39,166 @@
 
   @if(attendanceList().length){
 
-    @for(item of attendanceList(); track item.id){
+  @for(item of attendanceList(); track item.id){
 
-      <ion-card class="attendance-card">
+  <ion-card class="attendance-card">
 
-        <ion-card-content>
+    <ion-card-content>
 
-          <!-- Top -->
+      <!-- Top -->
 
-          <div class="top-section">
+      <div class="top-section">
 
-            <ion-avatar>
+  <ion-avatar>
+    <img [src]="item.selfie" alt="Selfie">
+  </ion-avatar>
 
-              <img
-                [src]="item.selfie"
-                alt="Selfie">
+  <div class="title-section">
+    <h2>{{ item.date | date:'EEEE' }}</h2>
+    <p>{{ item.date | date:'dd MMM yyyy' }}</p>
+  </div>
 
-            </ion-avatar>
+  <ion-button
+    fill="clear"
+    color="danger"
+    size="small"
+    (click)="deleteAttendance(item.id)">
 
-            <div class="title-section">
+    <ion-icon
+      slot="icon-only"
+      name="trash-outline">
+    </ion-icon>
 
-              <h2>
+  </ion-button>
 
-                {{item.date | date:'EEEE'}}
+</div>
 
-              </h2>
+      <!-- Check In -->
 
-              <p>
+      <div class="row-item">
 
-                {{item.date | date:'dd MMM yyyy'}}
+        <div class="label">
 
-              </p>
+          <ion-icon color="success" name="time-outline">
+          </ion-icon>
 
-            </div>
+          Check In
 
-          </div>
+        </div>
 
-          <!-- Check In -->
+        <strong>
 
-          <div class="row-item">
+          {{item.checkInTime}}
 
-            <div class="label">
+        </strong>
 
-              <ion-icon
-                color="success"
-                name="time-outline">
-              </ion-icon>
+      </div>
 
-              Check In
+      <!-- Check Out -->
 
-            </div>
+      <div class="row-item">
 
-            <strong>
+        <div class="label">
 
-              {{item.checkInTime}}
+          <ion-icon color="danger" name="time-outline">
+          </ion-icon>
 
-            </strong>
+          Check Out
 
-          </div>
+        </div>
 
-          <!-- Check Out -->
+        <strong>
 
-          <div class="row-item">
+          {{item.checkOutTime || '--'}}
 
-            <div class="label">
+        </strong>
 
-              <ion-icon
-                color="danger"
-                name="time-outline">
-              </ion-icon>
+      </div>
 
-              Check Out
+      <!-- Duration -->
 
-            </div>
+      <div class="row-item">
 
-            <strong>
+        <div class="label">
 
-              {{item.checkOutTime || '--'}}
+          <ion-icon color="primary" name="checkmark-circle-outline">
+          </ion-icon>
 
-            </strong>
+          Duration
 
-          </div>
+        </div>
 
-          <!-- Duration -->
+        <span class="duration">
 
-          <div class="row-item">
+          {{item.duration || '--'}}
 
-            <div class="label">
+        </span>
 
-              <ion-icon
-                color="primary"
-                name="checkmark-circle-outline">
-              </ion-icon>
+      </div>
 
-              Duration
+      <!-- Location -->
 
-            </div>
+      <div class="location-card">
 
-            <span class="duration">
+        <div class="location-title">
 
-              {{item.duration || '--'}}
+          <ion-icon color="primary" name="location-outline">
+          </ion-icon>
 
-            </span>
+          Location
 
-          </div>
+        </div>
 
-          <!-- Location -->
+        <div class="location-text">
 
-          <div class="location-card">
+          <p>
 
-            <div class="location-title">
+            <strong>Latitude :</strong>
 
-              <ion-icon
-                color="primary"
-                name="location-outline">
-              </ion-icon>
+            {{item.latitude}}
 
-              Location
+          </p>
 
-            </div>
+          <p>
 
-            <div class="location-text">
+            <strong>Longitude :</strong>
 
-              <p>
+            {{item.longitude}}
 
-                <strong>Latitude :</strong>
+          </p>
 
-                {{item.latitude}}
+        </div>
 
-              </p>
+      </div>
 
-              <p>
+    </ion-card-content>
 
-                <strong>Longitude :</strong>
+  </ion-card>
 
-                {{item.longitude}}
-
-              </p>
-
-            </div>
-
-          </div>
-
-        </ion-card-content>
-
-      </ion-card>
-
-    }
+  }
 
   }
 
   @else {
 
-    <div class="empty-container">
+  <div class="empty-container">
 
-      <ion-icon
-        name="calendar-outline"
-        class="empty-icon">
-      </ion-icon>
+    <ion-icon name="calendar-outline" class="empty-icon">
+    </ion-icon>
 
-      <h2>
+    <h2>
 
-        No Attendance Found
+      No Attendance Found
 
-      </h2>
+    </h2>
 
-      <p>
+    <p>
 
-        Your attendance history will appear here.
+      Your attendance history will appear here.
 
-      </p>
+    </p>
 
-    </div>
+  </div>
 
   }
 

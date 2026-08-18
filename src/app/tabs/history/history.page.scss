@@ -23,11 +23,47 @@ ion-card-content {
 }
 
 /* Header Section */
+/* Header Section */
 .top-section {
   display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: 16px;
   margin-bottom: 20px;
+}
+
+.top-section ion-avatar {
+  width: 60px;
+  height: 60px;
+  flex-shrink: 0;
+}
+
+.title-section {
+  flex: 1;
+}
+
+.title-section h2 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.title-section p {
+  margin: 4px 0 0;
+  color: #6b7280;
+  font-size: 14px;
+}
+
+.top-section ion-button {
+  margin: 0;
+  flex-shrink: 0;
+
+  width: 56px;
+  height: 56px;
+}
+
+.top-section ion-button ion-icon {
+  font-size: 32px;
 }
 
 ion-avatar {

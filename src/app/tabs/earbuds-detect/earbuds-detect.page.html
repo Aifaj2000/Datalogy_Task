@@ -1,0 +1,21 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>Bluetooth Scanner</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>📡 Auto Scanning</ion-card-title>
+      <ion-card-subtitle>{{ statusMessage }}</ion-card-subtitle>
+    </ion-card-header>
+    <ion-card-content>
+      <p>
+        Scanning starts automatically and keeps running in the background,
+        even after you close this app or lock your phone. When a device is
+        found, you'll get a notification with a Connect option.
+      </p>
+    </ion-card-content>
+  </ion-card>
+</ion-content>

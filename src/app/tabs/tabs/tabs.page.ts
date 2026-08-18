@@ -8,7 +8,7 @@ import {
   IonRouterOutlet,
 } from '@ionic/angular/standalone';
 import { addIcons } from 'ionicons';
-import { calendarOutline, home } from 'ionicons/icons';
+import { calendarOutline, headset, home } from 'ionicons/icons';
 
 @Component({
   selector: 'app-tabs',
@@ -27,7 +27,8 @@ export class TabsPage {
   constructor() {
   addIcons({
     home,
-    calendarOutline
+    calendarOutline,
+    headset
   });
 }
 

@@ -73,9 +73,10 @@ toastMessage = '';
 
   private attendanceService = inject(AttendanceService);
 
-  attendance = computed(() =>
-    this.attendanceService.todayAttendance()
-  );
+
+attendance = computed(() =>
+  this.attendanceService.currentAttendance()
+);
 
   loading = computed(() =>
     this.attendanceService.loading()

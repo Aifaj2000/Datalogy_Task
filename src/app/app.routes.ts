@@ -22,6 +22,10 @@ export const routes: Routes = [
           import('./tabs/history/history.page').then(m => m.HistoryPage),
       },
       {
+        path: 'earbuds-detect',
+        loadComponent: () => import('./tabs/earbuds-detect/earbuds-detect.page').then( m => m.EarbudsDetectPage)
+      },
+      {
         path: '',
         redirectTo: 'home',
         pathMatch: 'full',
